@@ -1076,7 +1076,7 @@ void reshape_free_fdlist(int *fdlist,
 	free(offsets);
 }
 
-int reshape_prepare_fdlist(char *devname,
+static int reshape_prepare_fdlist(char *devname,
 			   struct mdinfo *sra,
 			   int raid_disks,
 			   int nrdisks,
@@ -1134,7 +1134,7 @@ static void remove_backup_link(char *sys_name)
 	free(backup_link);
 }
 
-int reshape_open_backup_file(char *backup_file,
+static int reshape_open_backup_file(char *backup_file,
 			     int fd,
 			     char *devname,
 			     long blocks,
@@ -1231,7 +1231,7 @@ error:
 	return 0;
 }
 
-unsigned long compute_backup_blocks(int nchunk, int ochunk,
+static unsigned long compute_backup_blocks(int nchunk, int ochunk,
 				    unsigned int ndata, unsigned int odata)
 {
 	unsigned long a, b, blocks;
