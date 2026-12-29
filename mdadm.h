@@ -758,9 +758,6 @@ extern int sysfs_freeze_array(struct mdinfo *sra);
 extern int sysfs_wait(int fd, int *msec);
 extern int load_sys(char *path, char *buf, int len);
 extern int zero_disk_range(int fd, unsigned long long sector, size_t count);
-extern void reshape_free_fdlist(int *fdlist,
-				unsigned long long *offsets,
-				int size);
 extern char *locate_backup(char *name);
 extern char *make_backup(char *name);
 
