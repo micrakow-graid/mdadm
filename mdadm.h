@@ -762,7 +762,6 @@ extern int sysfs_wait(int fd, int *msec);
 extern int load_sys(char *path, char *buf, int len);
 extern int zero_disk_range(int fd, unsigned long long sector, size_t count);
 extern char *locate_backup(char *name);
-extern char *make_backup(char *name);
 
 extern int save_stripes(int *source, unsigned long long *offsets,
 			int raid_disks, int chunk_size, int level, int layout,

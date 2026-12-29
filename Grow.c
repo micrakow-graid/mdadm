@@ -32,6 +32,8 @@
 #include	<stdint.h>
 #include	<sys/wait.h>
 
+static char *make_backup(char *name);
+
 int restore_backup(struct supertype *st,
 		   struct mdinfo *content,
 		   int working_disks,
@@ -5331,7 +5333,7 @@ int Grow_continue(int mdfd, struct supertype *st, struct mdinfo *info,
 	return ret_val;
 }
 
-char *make_backup(char *name)
+static char *make_backup(char *name)
 {
 	char *base = "backup_file-";
 	int len;
