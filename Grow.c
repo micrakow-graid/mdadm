@@ -1076,14 +1076,14 @@ void reshape_free_fdlist(int *fdlist,
 	free(offsets);
 }
 
-int reshape_prepare_fdlist(char *devname,
-			   struct mdinfo *sra,
-			   int raid_disks,
-			   int nrdisks,
-			   unsigned long blocks,
-			   char *backup_file,
-			   int *fdlist,
-			   unsigned long long *offsets)
+static int reshape_prepare_fdlist(char *devname,
+				  struct mdinfo *sra,
+				  int raid_disks,
+				  int nrdisks,
+				  unsigned long blocks,
+				  char *backup_file,
+				  int *fdlist,
+				  unsigned long long *offsets)
 {
 	int d = 0;
 	struct mdinfo *sd;
@@ -1134,14 +1134,14 @@ static void remove_backup_link(char *sys_name)
 	free(backup_link);
 }
 
-int reshape_open_backup_file(char *backup_file,
-			     int fd,
-			     char *devname,
-			     long blocks,
-			     int *fdlist,
-			     unsigned long long *offsets,
-			     char *sys_name,
-			     int restart)
+static int reshape_open_backup_file(char *backup_file,
+				    int fd,
+				    char *devname,
+				    long blocks,
+				    int *fdlist,
+				    unsigned long long *offsets,
+				    char *sys_name,
+				    int restart)
 {
 	/* Return 1 on success, 0 on any form of failure */
 	/* need to check backup file is large enough */
@@ -1231,8 +1231,8 @@ error:
 	return 0;
 }
 
-unsigned long compute_backup_blocks(int nchunk, int ochunk,
-				    unsigned int ndata, unsigned int odata)
+static unsigned long compute_backup_blocks(int nchunk, int ochunk,
+					   unsigned int ndata, unsigned int odata)
 {
 	unsigned long a, b, blocks;
 	/* So how much do we need to backup.

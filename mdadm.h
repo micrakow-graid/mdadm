@@ -758,27 +758,9 @@ extern int sysfs_freeze_array(struct mdinfo *sra);
 extern int sysfs_wait(int fd, int *msec);
 extern int load_sys(char *path, char *buf, int len);
 extern int zero_disk_range(int fd, unsigned long long sector, size_t count);
-extern int reshape_prepare_fdlist(char *devname,
-				  struct mdinfo *sra,
-				  int raid_disks,
-				  int nrdisks,
-				  unsigned long blocks,
-				  char *backup_file,
-				  int *fdlist,
-				  unsigned long long *offsets);
 extern void reshape_free_fdlist(int *fdlist,
 				unsigned long long *offsets,
 				int size);
-extern int reshape_open_backup_file(char *backup,
-				    int fd,
-				    char *devname,
-				    long blocks,
-				    int *fdlist,
-				    unsigned long long *offsets,
-				    char *sysfs_name,
-				    int restart);
-extern unsigned long compute_backup_blocks(int nchunk, int ochunk,
-					   unsigned int ndata, unsigned int odata);
 extern char *locate_backup(char *name);
 extern char *make_backup(char *name);
 
