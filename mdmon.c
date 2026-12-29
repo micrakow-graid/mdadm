@@ -64,6 +64,7 @@
 #endif
 
 #include	"mdadm.h"
+#include	"mdadm_cli.h"
 #include	"mddev.h"
 #include	"mdstat.h"
 #include	"mdmon.h"
