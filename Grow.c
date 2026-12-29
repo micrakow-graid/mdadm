@@ -1062,20 +1062,6 @@ int remove_disks_for_takeover(struct supertype *st,
 	return 0;
 }
 
-void reshape_free_fdlist(int *fdlist,
-			 unsigned long long *offsets,
-			 int size)
-{
-	int i;
-
-	for (i = 0; i < size; i++)
-		if (fdlist[i] >= 0)
-			close(fdlist[i]);
-
-	free(fdlist);
-	free(offsets);
-}
-
 static int reshape_prepare_fdlist(char *devname,
 			   struct mdinfo *sra,
 			   int raid_disks,
