@@ -113,7 +113,7 @@ char *keywords[] = {
  * next character is a space, or a newline.  If not, it is the start of a line.
  */
 
-char *conf_word(FILE *file, int allow_key)
+static char *conf_word(FILE *file, int allow_key)
 {
 	int wsize = 100;
 	int len = 0;

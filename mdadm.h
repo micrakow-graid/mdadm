@@ -1494,7 +1494,6 @@ extern bool conf_get_sata_opal_encryption_no_verify(void);
 extern bool conf_get_probing_ddf_extended(void);
 extern bool conf_get_imsm_disable_orom(void);
 extern char *conf_line(FILE *file);
-extern char *conf_word(FILE *file, int allow_key);
 extern void print_quoted(char *str);
 extern int use_udev(void);
 extern unsigned long GCD(unsigned long a, unsigned long b);
