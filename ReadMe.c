@@ -26,6 +26,7 @@
  */
 
 #include "mdadm.h"
+#include "mdadm_cli.h"
 
 #ifndef VERSION
 #define VERSION "4.6"

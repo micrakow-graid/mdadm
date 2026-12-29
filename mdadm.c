@@ -26,6 +26,7 @@
  */
 
 #include "mdadm.h"
+#include "mdadm_cli.h"
 #include "mapfile.h"
 #include "mddev.h"
 #include "mdstat.h"

@@ -246,6 +246,7 @@ raid6check : raid6check.o mdadm.h $(CHECK_OBJS)
 
 $(OBJS) : $(INCL) mdmon.h
 $(MON_OBJS) : $(INCL) mdmon.h
+mdadm.o ReadMe.o : mdadm_cli.h
 
 # The compiled-in values. Each object depends on the stamps of the
 # values it uses, so that "make BINDIR=..." recompiles those objects
