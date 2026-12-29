@@ -417,11 +417,7 @@ enum mode {
 extern char short_opts[], short_monitor_opts[], short_bitmap_opts[], short_bitmap_auto_opts[];
 
 extern struct option long_options[];
-extern char Version[], Usage[], Help[], OptionHelp[],
-	*mode_help[],
-	Help_create[], Help_build[], Help_assemble[], Help_grow[],
-	Help_incr[],
-	Help_manage[], Help_misc[], Help_monitor[], Help_config[];
+extern char Version[], Usage[], Help[], OptionHelp[], *mode_help[], Help_config[];
 
 /* for option that don't have short equivilents, we assign arbitrary
  * numbers later than any 'short' character option.
