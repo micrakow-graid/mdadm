@@ -1597,7 +1597,6 @@ struct cmap_hooks {
 	int (*finalize)(cmap_handle_t handle);
 };
 
-extern void set_cmap_hooks(void);
 extern void set_hooks(void);
 
 struct dlm_hooks {
@@ -1621,10 +1620,8 @@ struct dlm_hooks {
 };
 
 extern int get_cluster_name(char **name);
-extern int dlm_funs_ready(void);
 extern int cluster_get_dlmlock(void);
 extern int cluster_release_dlmlock(void);
-extern void set_dlm_hooks(void);
 
 #define MSEC_TO_NSEC(msec) ((msec) * 1000000)
 #define USEC_TO_NSEC(usec) ((usec) * 1000)

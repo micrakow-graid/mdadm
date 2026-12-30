@@ -88,7 +88,7 @@ struct blkpg_partition {
 
 static int is_dlm_hooks_ready = 0;
 
-int dlm_funs_ready(void)
+static int dlm_funs_ready(void)
 {
 	return is_dlm_hooks_ready ? 1 : 0;
 }
@@ -2409,7 +2409,7 @@ void reopen_mddev(int mdfd)
 static struct cmap_hooks *cmap_hooks = NULL;
 static int is_cmap_hooks_ready = 0;
 
-void set_cmap_hooks(void)
+static void set_cmap_hooks(void)
 {
 	cmap_hooks = xmalloc(sizeof(struct cmap_hooks));
 	cmap_hooks->cmap_handle = dlopen("libcmap.so.4", RTLD_NOW | RTLD_LOCAL);
@@ -2455,7 +2455,7 @@ out:
         return rv;
 }
 
-void set_dlm_hooks(void)
+static void set_dlm_hooks(void)
 {
 	dlm_hooks = xmalloc(sizeof(struct dlm_hooks));
 	dlm_hooks->dlm_handle = dlopen("libdlm_lt.so.3", RTLD_NOW | RTLD_LOCAL);
