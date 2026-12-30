@@ -27,6 +27,9 @@
 #include "sha1.h"
 #include "xmalloc.h"
 
+/* The max string length necessary for decimal conversion, cannot be longer than count of bits */
+#define INT_2_DEC_STR_MAX (sizeof(int) * 8)
+
 /*
  * All handling for the 0.90.0 version superblock is in
  * this file.
