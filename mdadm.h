@@ -1374,13 +1374,6 @@ extern int ExamineBitmap(char *filename, int brief, struct supertype *st);
 extern int IsBitmapDirty(char *filename);
 extern int Write_rules(char *rule_name);
 
-/* calculate the size of the bitmap given the array size and bitmap chunksize */
-static inline unsigned long long
-bitmap_bits(unsigned long long array_size, unsigned long chunksize)
-{
-	return (array_size * 512 + chunksize - 1) / chunksize;
-}
-
 extern int Dump_metadata(char *dev, char *dir, struct context *c,
 			 struct supertype *st);
 extern int Restore_metadata(char *dev, char *dir, struct context *c,
