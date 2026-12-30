@@ -125,8 +125,6 @@ struct dlm_lksb {
 #define MDMON_DIR "/run/mdadm"
 #endif /* MDMON_DIR */
 
-#define MD_MOD_ASYNC_DEL_GENDISK "legacy_async_del_gendisk"
-
 /* FAILED_SLOTS is where to save files storing recent removal of array
  * member in order to allow future reuse of disk inserted in the same
  * slot for array recovery
