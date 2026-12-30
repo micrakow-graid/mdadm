@@ -91,7 +91,6 @@ struct dlm_lksb {
 #endif
 
 #define DEFAULT_CHUNK 512
-#define DEFAULT_BITMAP_CHUNK 4096
 #define DEFAULT_BITMAP_DELAY 5
 #define DEFAULT_MAX_WRITE_BEHIND 256
 
