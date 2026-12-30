@@ -666,28 +666,6 @@ void policy_add(char *type, ...)
 	va_end(ap);
 }
 
-void policy_free(void)
-{
-	while (config_rules) {
-		struct pol_rule *pr = config_rules;
-		struct rule *r;
-
-		config_rules = config_rules->next;
-
-		for (r = pr->rule; r; ) {
-			struct rule *next = r->next;
-			free(r->value);
-			if (r->dups)
-				free_line(r->dups);
-			free(r);
-			r = next;
-		}
-		free(pr);
-	}
-	config_rules_end = NULL;
-	config_rules_has_path = 0;
-}
-
 void dev_policy_free(struct dev_policy *p)
 {
 	struct dev_policy *t;
