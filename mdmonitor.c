@@ -32,6 +32,8 @@
 #include	<limits.h>
 #include	<syslog.h>
 
+#define RESYNC_UNKNOWN -5
+
 #define TASK_COMM_LEN 16
 #define EVENT_NAME_MAX 32
 #define AUTOREBUILD_PID_PATH MDMON_DIR "/autorebuild.pid"
