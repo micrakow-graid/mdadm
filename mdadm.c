@@ -37,6 +37,10 @@
 #include <ctype.h>
 #include <limits.h>
 
+#define DEFAULT_BITMAP_DELAY 5
+#define DEFAULT_MAX_WRITE_BEHIND 256
+#define SYSLOG_FACILITY LOG_DAEMON
+
 /**
  * set_bitmap_value() - set bitmap value.
  * @s: Shape.

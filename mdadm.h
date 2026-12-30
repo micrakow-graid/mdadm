@@ -91,8 +91,6 @@ struct dlm_lksb {
 #endif
 
 #define DEFAULT_CHUNK 512
-#define DEFAULT_BITMAP_DELAY 5
-#define DEFAULT_MAX_WRITE_BEHIND 256
 
 #ifndef DEV_DIR
 #define DEV_DIR "/dev/"
@@ -681,7 +679,6 @@ extern bool init_md_mod(void);
 #define Sendmail "/usr/lib/sendmail -t"
 #endif
 
-#define SYSLOG_FACILITY LOG_DAEMON
 extern char *map_num_s(mapping_t *map, int num);
 extern char *map_num(mapping_t *map, int num);
 extern int map_name(mapping_t *map, char *name);
