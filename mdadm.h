@@ -164,23 +164,12 @@ struct dlm_lksb {
 #include	"mdadm_status.h"
 
 /*
- * Partially stolen from include/linux/unaligned/packed_struct.h
- */
-struct __una_u32 { __u32 x; } __attribute__ ((packed));
-
-/*
  * Ensure GNU basename behavior on GLIBC less systems.
  */
 #ifndef __GLIBC__
 #define basename(path) \
        (strrchr((path), '/') ? strrchr((path),'/') + 1 : (path))
 #endif
-
-static inline void __put_unaligned32(__u32 val, void *p)
-{
-	struct __una_u32 *ptr = (struct __una_u32 *)p;
-	ptr->x = val;
-}
 
 /*
   * Check at compile time that something is of a particular type.
