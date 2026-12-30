@@ -34,6 +34,9 @@
 #include	<sys/signalfd.h>
 #include	<sys/wait.h>
 
+#define KIB_TO_BYTES(x)	((x) << 10)
+#define SEC_TO_BYTES(x)	((x) << 9)
+
 #ifndef FALLOC_FL_ZERO_RANGE
 #define FALLOC_FL_ZERO_RANGE 16
 #endif

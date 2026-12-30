@@ -213,8 +213,6 @@ struct dlm_lksb {
 
 #define ARRAY_SIZE(x) (sizeof(x)/sizeof(x[0]))
 
-#define KIB_TO_BYTES(x)	((x) << 10)
-#define SEC_TO_BYTES(x)	((x) << 9)
 
 /**
  * This is true for native and DDF, IMSM allows 16.
