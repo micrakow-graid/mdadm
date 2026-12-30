@@ -1657,15 +1657,10 @@ static inline int xasprintf(char **strp, const char *fmt, ...) {
 #define	ReadPersistent	3
 #define	WriteAll	4 /* doesn't go to device */
 #define	ReadFixable	5
-#define	Modes	6
 
 #define	ClearErrors	31
 #define	ClearFaults	30
 
-#define AllPersist	100 /* internal use only */
-#define	NoPersist	101
-
-#define	ModeMask	0x1f
 #define	ModeShift	5
 
 #ifdef __TINYC__
