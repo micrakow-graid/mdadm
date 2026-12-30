@@ -417,11 +417,7 @@ enum mode {
 extern char short_opts[], short_monitor_opts[], short_bitmap_opts[], short_bitmap_auto_opts[];
 
 extern struct option long_options[];
-extern char Version[], Usage[], Help[], OptionHelp[],
-	*mode_help[],
-	Help_create[], Help_build[], Help_assemble[], Help_grow[],
-	Help_incr[],
-	Help_manage[], Help_misc[], Help_monitor[], Help_config[];
+extern char Version[], Usage[], Help[], OptionHelp[], *mode_help[], Help_config[];
 
 /* for option that don't have short equivilents, we assign arbitrary
  * numbers later than any 'short' character option.
@@ -765,29 +761,7 @@ extern int sysfs_freeze_array(struct mdinfo *sra);
 extern int sysfs_wait(int fd, int *msec);
 extern int load_sys(char *path, char *buf, int len);
 extern int zero_disk_range(int fd, unsigned long long sector, size_t count);
-extern int reshape_prepare_fdlist(char *devname,
-				  struct mdinfo *sra,
-				  int raid_disks,
-				  int nrdisks,
-				  unsigned long blocks,
-				  char *backup_file,
-				  int *fdlist,
-				  unsigned long long *offsets);
-extern void reshape_free_fdlist(int *fdlist,
-				unsigned long long *offsets,
-				int size);
-extern int reshape_open_backup_file(char *backup,
-				    int fd,
-				    char *devname,
-				    long blocks,
-				    int *fdlist,
-				    unsigned long long *offsets,
-				    char *sysfs_name,
-				    int restart);
-extern unsigned long compute_backup_blocks(int nchunk, int ochunk,
-					   unsigned int ndata, unsigned int odata);
 extern char *locate_backup(char *name);
-extern char *make_backup(char *name);
 
 extern int save_stripes(int *source, unsigned long long *offsets,
 			int raid_disks, int chunk_size, int level, int layout,
@@ -1494,7 +1468,6 @@ extern int Kill_subarray(char *dev, char *subarray, int verbose);
 extern int Update_subarray(char *dev, char *subarray, enum update_opt update, struct mddev_ident *ident, int quiet);
 extern int Wait(char *dev);
 extern int WaitClean(char *dev, int verbose);
-extern int SetAction(char *dev, char *action);
 
 extern int Incremental(struct mddev_dev *devlist, struct context *c,
 		       struct supertype *st);
@@ -1563,7 +1536,6 @@ extern int open_dev(char *devnm);
 extern void reopen_mddev(int mdfd);
 extern int open_dev_flags(char *devnm, int flags);
 extern int open_dev_excl(char *devnm);
-extern int is_standard(char *dev, int *nump);
 extern int same_dev(char *one, char *two);
 extern int compare_paths (char* path1,char* path2);
 extern void enable_fds(int devices);
@@ -1574,7 +1546,6 @@ extern void ident_init(struct mddev_ident *ident);
 extern mdadm_status_t ident_set_devname(struct mddev_ident *ident, char *devname);
 extern mdadm_status_t ident_set_name(struct mddev_ident *ident, char *name);
 
-extern int parse_auto(char *str, char *msg, int config);
 extern struct mddev_ident *conf_get_ident(char *dev);
 extern struct mddev_dev *conf_get_devs(void);
 extern int conf_test_dev(char *devname);
@@ -1591,9 +1562,7 @@ extern bool conf_get_sata_opal_encryption_no_verify(void);
 extern bool conf_get_probing_ddf_extended(void);
 extern bool conf_get_imsm_disable_orom(void);
 extern char *conf_line(FILE *file);
-extern char *conf_word(FILE *file, int allow_key);
 extern void print_quoted(char *str);
-extern int use_udev(void);
 extern unsigned long GCD(unsigned long a, unsigned long b);
 extern int conf_name_is_free(char *name);
 extern bool is_devname_ignore(const char *devname);
@@ -1652,7 +1621,6 @@ extern int remove_disk(int mdfd, struct supertype *st,
 extern int hot_remove_disk(int mdfd, unsigned long dev, int force);
 extern int sys_hot_remove_disk(int statefd, int force);
 extern int set_array_info(int mdfd, struct supertype *st, struct mdinfo *info);
-unsigned long long min_recovery_start(struct mdinfo *array);
 
 extern char *human_size(long long bytes);
 extern char *human_size_brief(long long bytes, int prefix);

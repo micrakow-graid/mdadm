@@ -45,7 +45,7 @@ do
        while ! (check state 'U*_U*'); do check wait; sleep 0.2; done
     done
     mdadm $md0 -a $second
-    check_wait
+    check wait
     check state 'UUUUU'
     totest="$totest $second"
   done

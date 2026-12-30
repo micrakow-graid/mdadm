@@ -289,7 +289,7 @@ char OptionHelp[] =
 "  --auto-detect      : Start arrays auto-detected by the kernel\n"
 ;
 
-char Help_create[] =
+static char Help_create[] =
 "Usage:  mdadm --create device --chunk=X --level=Y --raid-devices=Z devices\n"
 "\n"
 " This usage will initialise a new md array, associate some\n"
@@ -340,7 +340,7 @@ char Help_create[] =
 "\n"
 ;
 
-char Help_build[] =
+static char Help_build[] =
 "Usage:  mdadm --build device -chunk=X --level=Y --raid-devices=Z devices\n"
 "\n"
 " This usage is similar to --create.  The difference is that it creates\n"
@@ -361,7 +361,7 @@ char Help_build[] =
 "  --delay=      -d   : bitmap update delay in seconds.\n"
 ;
 
-char Help_assemble[] =
+static char Help_assemble[] =
 "Usage: mdadm --assemble device options...\n"
 "       mdadm --assemble --scan options...\n"
 "\n"
@@ -423,7 +423,7 @@ char Help_assemble[] =
 "  --readonly    -o   : Mark the array as read-only. No resync will start.\n"
 ;
 
-char Help_manage[] =
+static char Help_manage[] =
 "Usage: mdadm [mode] arraydevice [options] <component devices...>\n"
 "\n"
 "This usage is for managing the component devices within an array.\n"
@@ -461,7 +461,7 @@ char Help_manage[] =
 "  --test        -t   : exit 2 if no changes were made to the array\n"
 ;
 
-char Help_misc[] =
+static char Help_misc[] =
 "Usage: mdadm misc_option  devices...\n"
 "\n"
 "This usage is for performing some task on one or more devices, which\n"
@@ -487,7 +487,7 @@ char Help_misc[] =
 "  --action=          : initiate or abort ('idle' or 'frozen') a 'check' or 'repair'.\n"
 ;
 
-char Help_monitor[] =
+static char Help_monitor[] =
 "Usage: mdadm --monitor options devices\n"
 "\n"
 "This usage causes mdadm to monitor a number of md arrays by periodically\n"
@@ -514,7 +514,7 @@ char Help_monitor[] =
 "  --test        -t   : Generate a TestMessage event against each array at startup\n"
 ;
 
-char Help_grow[] =
+static char Help_grow[] =
 "Usage: mdadm --grow device options\n"
 "\n"
 "This usage causes mdadm to attempt to reconfigure a running array.\n"
@@ -548,7 +548,7 @@ char Help_grow[] =
 "                     -k : Currently works only for PPL with RAID5.\n"
 ;
 
-char Help_incr[] =
+static char Help_incr[] =
 "Usage: mdadm --incremental [-Rqrsf] device\n"
 "\n"
 "This usage allows for incremental assembly of md arrays.  Devices can be\n"

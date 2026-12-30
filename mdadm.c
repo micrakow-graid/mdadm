@@ -1933,6 +1933,31 @@ static int stop_scan(int verbose)
 	return rv;
 }
 
+static int SetAction(char *dev, char *action)
+{
+	int fd = open(dev, O_RDONLY);
+	struct mdinfo mdi;
+	int retval;
+
+	if (fd < 0) {
+		pr_err("Couldn't open %s: %s\n", dev, strerror(errno));
+		return 1;
+	}
+	retval = sysfs_init(&mdi, fd, NULL);
+	close(fd);
+	if (retval) {
+		pr_err("%s is no an md array\n", dev);
+		return 1;
+	}
+
+	if (sysfs_set_str(&mdi, NULL, "sync_action", action) < 0) {
+		pr_err("Count not set action for %s to %s: %s\n",
+		       dev, action, strerror(errno));
+		return 1;
+	}
+	return 0;
+}
+
 static int misc_list(struct mddev_dev *devlist,
 		     struct mddev_ident *ident,
 		     char *dump_directory,
@@ -2031,29 +2056,4 @@ static int misc_list(struct mddev_dev *devlist,
 			rv |= 1;
 	}
 	return rv;
-}
-
-int SetAction(char *dev, char *action)
-{
-	int fd = open(dev, O_RDONLY);
-	struct mdinfo mdi;
-	int retval;
-
-	if (fd < 0) {
-		pr_err("Couldn't open %s: %s\n", dev, strerror(errno));
-		return 1;
-	}
-	retval = sysfs_init(&mdi, fd, NULL);
-	close(fd);
-	if (retval) {
-		pr_err("%s is no an md array\n", dev);
-		return 1;
-	}
-
-	if (sysfs_set_str(&mdi, NULL, "sync_action", action) < 0) {
-		pr_err("Count not set action for %s to %s: %s\n",
-		       dev, action, strerror(errno));
-		return 1;
-	}
-	return 0;
 }

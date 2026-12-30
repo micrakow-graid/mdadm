@@ -32,6 +32,8 @@
 #include	<stdint.h>
 #include	<sys/wait.h>
 
+static char *make_backup(char *name);
+
 int restore_backup(struct supertype *st,
 		   struct mdinfo *content,
 		   int working_disks,
@@ -1062,21 +1064,7 @@ int remove_disks_for_takeover(struct supertype *st,
 	return 0;
 }
 
-void reshape_free_fdlist(int *fdlist,
-			 unsigned long long *offsets,
-			 int size)
-{
-	int i;
-
-	for (i = 0; i < size; i++)
-		if (fdlist[i] >= 0)
-			close(fdlist[i]);
-
-	free(fdlist);
-	free(offsets);
-}
-
-int reshape_prepare_fdlist(char *devname,
+static int reshape_prepare_fdlist(char *devname,
 			   struct mdinfo *sra,
 			   int raid_disks,
 			   int nrdisks,
@@ -1134,7 +1122,7 @@ static void remove_backup_link(char *sys_name)
 	free(backup_link);
 }
 
-int reshape_open_backup_file(char *backup_file,
+static int reshape_open_backup_file(char *backup_file,
 			     int fd,
 			     char *devname,
 			     long blocks,
@@ -1231,7 +1219,7 @@ error:
 	return 0;
 }
 
-unsigned long compute_backup_blocks(int nchunk, int ochunk,
+static unsigned long compute_backup_blocks(int nchunk, int ochunk,
 				    unsigned int ndata, unsigned int odata)
 {
 	unsigned long a, b, blocks;
@@ -5345,7 +5333,7 @@ int Grow_continue(int mdfd, struct supertype *st, struct mdinfo *info,
 	return ret_val;
 }
 
-char *make_backup(char *name)
+static char *make_backup(char *name)
 {
 	char *base = "backup_file-";
 	int len;
