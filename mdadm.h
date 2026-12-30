@@ -1404,7 +1404,6 @@ extern int Incremental_remove(char *devname, char *path, int verbose);
 extern int ExamineBitmap(char *filename, int brief, struct supertype *st);
 extern int IsBitmapDirty(char *filename);
 extern int Write_rules(char *rule_name);
-extern int bitmap_update_uuid(int fd, int *uuid, int swap);
 
 /* calculate the size of the bitmap given the array size and bitmap chunksize */
 static inline unsigned long long
