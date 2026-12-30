@@ -1401,11 +1401,6 @@ extern int Incremental(struct mddev_dev *devlist, struct context *c,
 extern void RebuildMap(void);
 extern int IncrementalScan(struct context *c, char *devnm);
 extern int Incremental_remove(char *devname, char *path, int verbose);
-extern int CreateBitmap(char *filename, int force, char uuid[16],
-			unsigned long chunksize, unsigned long daemon_sleep,
-			unsigned long write_behind,
-			unsigned long long array_size,
-			int major);
 extern int ExamineBitmap(char *filename, int brief, struct supertype *st);
 extern int IsBitmapDirty(char *filename);
 extern int Write_rules(char *rule_name);
